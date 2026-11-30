@@ -11,6 +11,16 @@ class StartupPilotEngineTests(unittest.TestCase):
                 self.assertIn("evidence", prompt.lower())
                 self.assertIn("scheduling tool", prompt)
 
+    def test_revenue_hunter_workflow_is_available(self):
+        prompt = build_prompt("Revenue Opportunity Hunter", {
+            "idea_or_problem": "I want a low-budget path to first revenue",
+            "budget": "₹0",
+            "time_available_per_week": "10 hours",
+        })
+        self.assertIn("Revenue Opportunity Hunter", prompt)
+        self.assertIn("willingness", prompt.lower())
+        self.assertIn("30_day_revenue_experiment", prompt)
+
     def test_unknown_mode_is_rejected(self):
         with self.assertRaises(ValueError):
             build_prompt("Magic funding", {})
