@@ -80,7 +80,7 @@ with right:
             if key:
                 with st.spinner("Building your founder brief..."):
                     try:
-                        st.session_state["startup_result"] = run_analysis(prompt, key, model.strip() or None)
+                        st.session_state["startup_result"] = run_analysis(prompt, key, model.strip() or None, provider_name)
                         st.session_state.pop("startup_error", None)
                     except Exception as exc:
                         st.session_state["startup_error"] = str(exc)
