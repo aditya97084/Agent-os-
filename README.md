@@ -65,7 +65,7 @@ StartupPilot provides research prompts, planning support, and general educationa
 
 ## Roadmap
 
-See [ROADMAP.md](docs/ROADMAP.md).
+See [ROADMAP.md](docs/ROADMAP.md) and the [Revenue Strategy playbook](docs/REVENUE_STRATEGY.md).
 
 ## License
 
