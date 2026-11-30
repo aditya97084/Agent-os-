@@ -76,7 +76,7 @@ with right:
             prompt = build_prompt(mode, context)
             st.session_state["startup_prompt"] = prompt
             st.session_state["startup_mode"] = mode
-            key = api_key.strip() or os.getenv("OPENAI_API_KEY")
+            key = api_key.strip() or (os.getenv("ANTHROPIC_API_KEY") if provider_name == "Anthropic" else os.getenv("OPENAI_API_KEY"))
             if key:
                 with st.spinner("Building your founder brief..."):
                     try:
