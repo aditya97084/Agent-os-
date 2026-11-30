@@ -14,6 +14,12 @@ StartupPilot is designed around the actual work of starting a company: identifyi
 - **Startup setup** — generate an operational checklist for company, finance, product, and launch readiness.
 - **Founder problem solver** — structure a current blocker into root causes, options, and next actions.
 
+## Revenue Opportunity Hunter
+
+A dedicated workflow explores monetization opportunities and returns ranked options, a recommended opportunity, a tailored offer/pricing hypothesis, first-customer acquisition steps, a 7-day sprint, and a 30-day revenue experiment. It prioritizes low-budget validation and separates research evidence from assumptions.
+
+The app can use **OpenAI or Anthropic Claude**. Select the provider in the sidebar and enter the corresponding API key for the current session, or configure it in your private local `.env` file.
+
 ## Current status
 
 **MVP starter**. The first version is a local Streamlit app with an optional OpenAI API connection. Without an API key, it can still create copy-ready prompts for use with another AI assistant. It does not claim that an idea is validated just because an LLM says so.
