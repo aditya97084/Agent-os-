@@ -30,9 +30,17 @@ st.markdown("""
 with st.sidebar:
     st.subheader("Workspace")
     st.caption("Inputs stay in this local app session.")
-    api_key = st.text_input("OpenAI API key (optional)", type="password", value="",
-        help="Used only for this session. Or set OPENAI_API_KEY in your local .env file.")
-    model = st.text_input("Model", value=os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+    provider = st.selectbox("AI provider", ["OpenAI", "Anthropic (Claude)"])
+    if provider == "Anthropic (Claude)":
+        api_key = st.text_input("Anthropic API key (optional)", type="password", value="",
+            help="Used for this session only. Or set ANTHROPIC_API_KEY in your local .env file.")
+        model = st.text_input("Claude model", value=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
+        provider_name = "Anthropic"
+    else:
+        api_key = st.text_input("OpenAI API key (optional)", type="password", value="",
+            help="Used for this session only. Or set OPENAI_API_KEY in your local .env file.")
+        model = st.text_input("OpenAI model", value=os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+        provider_name = "OpenAI"
     st.divider()
     st.markdown("**How it works**")
     st.markdown("1. Describe the idea or blocker.\n2. Pick a workflow.\n3. Generate a structured brief.\n4. Test it with real customers.")
