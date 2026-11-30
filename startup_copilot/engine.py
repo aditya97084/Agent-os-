@@ -114,4 +114,4 @@ def result_to_markdown(result: dict[str, Any]) -> str:
             lines.extend([f"## {heading}", "", f"{fence}json", json.dumps(value, ensure_ascii=False, indent=2), fence, ""])
     if result.get("disclaimer"):
         lines.extend(["---", str(result["disclaimer"]), ""])
-    return "\\n".join(lines)
+    return "\n".join(lines)
