@@ -2,6 +2,9 @@ from __future__ import annotations
 import os
 from datetime import datetime
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
 from startup_copilot.engine import MODES, build_prompt, result_to_markdown, run_analysis
 
 st.set_page_config(page_title="StartupPilot AI", page_icon="🚀", layout="wide")
